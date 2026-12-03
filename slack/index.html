@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Canban – back to the app</title>
+<style>
+  html,body{margin:0;height:100%;background:#faf9f5;color:#141413;font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+  main{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px;text-align:center;padding:0 24px}
+  h1{font-size:20px;font-weight:600;margin:0}
+  p{margin:0;color:#73726c}
+</style>
+</head>
+<body>
+<main><h1>Back to Canban…</h1><p id="msg">Handing the sign-in back to Canban on this Mac.</p></main>
+<script>
+  // Slack only allows HTTPS redirects for distributed apps. This page forwards the one-time code to the Canban login
+  // waiting on this computer (127.0.0.1). It keeps nothing: only code, state and error pass through.
+  (function () {
+    var q = new URLSearchParams(location.search)
+    var out = new URLSearchParams()
+    ;['code', 'state', 'error', 'error_description'].forEach(function (k) { if (q.has(k)) out.set(k, q.get(k)) })
+    if (!out.has('state')) { document.getElementById('msg').textContent = 'Nothing to hand back. Start the connection again from Canban.'; return }
+    location.replace('http://127.0.0.1:47823/callback?' + out.toString())
+  })()
+</script>
+</body>
+</html>
